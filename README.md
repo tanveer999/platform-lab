@@ -16,6 +16,8 @@ A hands-on lab where I build the skills of a Senior SRE / Platform Engineer: pro
 | 4 | 7–9 | OpenTelemetry, SLOs, supply-chain security, DR game day | ⬜ |
 | 5 | 9–12 | Golden paths, AI inference on Kubernetes (vLLM + KEDA) | ⬜ |
 
+**Parallel track:** [System design](docs/system-design/README.md): 12 monthly design docs, ~2 hrs/week, months 1–12 (0 / 12).
+
 ## Phase 1 exercises
 
 | # | Exercise | Brief | Done |
