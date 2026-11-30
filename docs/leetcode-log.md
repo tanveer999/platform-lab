@@ -154,17 +154,19 @@ Plan, prerequisites and practice method: (12 weeks · 66 problems · ⭐ = 33-pr
 
 ## SRE practical set (write these by hand in `practice/`, each with a test)
 
-| # | Exercise | Status | Notes |
-|---|---|---|---|
-| P1 | nginx access-log analyser: top IPs, status counts, 5xx rate per minute | ⬜ | |
-| P2 | Sliding-window rate limiter `allow(client_id)` | ⬜ | |
-| P3 | `@retry` decorator: exponential backoff + jitter | ⬜ | |
-| P4 | Pods restarting more than N times, from `kubectl get pods -A -o json` | ⬜ | |
-| P5 | Service startup order or cycle report (topological sort) | ⬜ | |
-| P6 | Merge alert windows → downtime per service | ⬜ | |
-| P7 | `tail -f` with a regex filter | ⬜ | |
-| P8 | Nested YAML/JSON config diff | ⬜ | |
-| P9 | p50/p95/p99 latency, from a list and then from a stream | ⬜ | |
+Problem statements and conventions: [docs/practice/](practice/README.md). Do them in the **Order** column, each after its LeetCode week.
+
+| Order | # | Exercise | After week | Status | Notes |
+|---|---|---|---|---|---|
+| 1 | P1 | [ALB access-log analyser: top IPs, status counts, ELB vs target 5xx, 5xx rate per minute](practice/p1-alb-log-analyser.md) | 2 | ⬜ | |
+| 3 | P2 | [Sliding-window rate limiter `allow(client_id)`](practice/p2-rate-limiter.md) | 4 | ⬜ | |
+| 4 | P3 | [`@retry` decorator: exponential backoff + jitter](practice/p3-retry-decorator.md) | 4 | ⬜ | |
+| 2 | P4 | [Restarting pods from `kubectl get pods -A -o json`, with Karpenter capacity type](practice/p4-restarting-pods.md) | 2 | ⬜ | |
+| 8 | P5 | [Service startup order or cycle report (topological sort)](practice/p5-startup-order.md) | 8 | ⬜ | |
+| 6 | P6 | [Alertmanager alert windows → downtime per service](practice/p6-alert-downtime.md) | 7 | ⬜ | |
+| 9 | P7 | [`tail -f` with a regex filter](practice/p7-tail-follow.md) | any | ⬜ | |
+| 5 | P8 | [Helm values diff (nested YAML)](practice/p8-helm-values-diff.md) | 6 | ⬜ | |
+| 7 | P9 | [p50/p95/p99 from a JMeter `.jtl`, then from a stream](practice/p9-latency-percentiles.md) | 7 | ⬜ | |
 
 ## Attempt log
 
