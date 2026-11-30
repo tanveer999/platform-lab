@@ -1,6 +1,6 @@
 # LeetCode tracker
 
-Plan, prerequisites and practice method: `~/skill-development/leetcode-plan.md` (12 weeks · 66 problems · ⭐ = 33-problem fast track).
+Plan, prerequisites and practice method: (12 weeks · 66 problems · ⭐ = 33-problem fast track).
 
 **Status key:** ⬜ not started · 🟡 attempted · ✅ solved alone · 🔁 needed a hint or the solution, so re-solve on day 3 and day 7
 **Solved alone?** `Y` · `Hint` · `Read solution`
