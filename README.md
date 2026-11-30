@@ -25,6 +25,7 @@ A hands-on lab where I build the skills of a Senior SRE / Platform Engineer: pro
 | 3 | Bash: a strict, shellcheck-clean ops script | [docs/phase-1/03-bash.md](docs/phase-1/03-bash.md) | ⬜ |
 | 4 | Git: rebase, cherry-pick, bisect, reflog drills | [docs/phase-1/04-git.md](docs/phase-1/04-git.md) | ⬜ |
 | 5 | CI as code: GitHub Actions + GitLab CI template | [docs/phase-1/05-ci-as-code.md](docs/phase-1/05-ci-as-code.md) | ⬜ |
+| 6 | LeetCode: 66 problems over 12 weeks + SRE practical set | [docs/leetcode-log.md](docs/leetcode-log.md) | 0 / 66 |
 
 ## Layout
 
