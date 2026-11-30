@@ -19,32 +19,42 @@ Same rule as the rest of this repo: **you write the design first.** Claude criti
 
 ---
 
-## Prerequisites (months 1–2, alongside the first exercises)
+## Prerequisites (months 1–3, each learned just before the exercise that needs it)
 
-Tick each one only when you can explain it to someone else without notes.
+Don't study this whole list up front. At ~2 hrs/week, months 1–3 give you about 24 hours, so spend them only on real gaps:
 
-### Networking
+1. **Sort first (week 1, 30 min).** Mark every item below as:
+   - ✅ use it at work: just practise explaining it out loud for 5 min
+   - 🟡 know it but can't explain it
+   - 🔴 new to me
+   Study only the 🟡 and 🔴 items.
+2. **Don't study the same thing twice.** Most of the **Data** section is covered by DDIA during the reading schedule (chapters noted next to each item), so learn it there.
+3. **Learn each topic just before the exercise that uses it.** The [12-week schedule](#first-12-weeks-week-by-week) below sets the order.
+
+Tick an item only when you can explain it to someone else without notes.
+
+### Networking (week 3)
 - [ ] DNS resolution step by step: recursive vs authoritative, TTLs, why DNS failover is slow
 - [ ] TCP vs UDP, the 3-way handshake, what a TLS handshake adds and why connection reuse matters
 - [ ] HTTP/1.1 vs HTTP/2 vs gRPC, keep-alive, idempotent methods
 - [ ] L4 vs L7 load balancing (NLB vs ALB; HAProxy in TCP vs HTTP mode), health checks, connection draining
 - [ ] CDN basics: caching at the edge, cache keys, TTLs
 
-### Data
-- [ ] SQL vs NoSQL: when each fits (Postgres vs MongoDB vs DynamoDB vs Redis)
-- [ ] Indexes: why they make reads fast and writes slower
-- [ ] Transactions and isolation levels, at the "what can go wrong" level
-- [ ] Replication: leader/follower, sync vs async, replication lag (what your RDS replicas and Mongo replica set actually do)
-- [ ] Partitioning / sharding: by key, by hash, hot partitions
-- [ ] Caching: cache-aside, write-through, TTL vs invalidation, thundering herd
+### Data (mostly through DDIA)
+- [ ] SQL vs NoSQL: when each fits (Postgres vs MongoDB vs DynamoDB vs Redis) · _DDIA ch 2 (week 5)_
+- [ ] Indexes: why they make reads fast and writes slower · _DDIA ch 3 (week 7)_
+- [ ] Caching: cache-aside, write-through, TTL vs invalidation, thundering herd · _week 7_
+- [ ] Replication: leader/follower, sync vs async, replication lag (what your RDS replicas and Mongo replica set actually do) · _DDIA ch 5 (week 9)_
+- [ ] Partitioning / sharding: by key, by hash, hot partitions · _DDIA ch 6 (month 4)_
+- [ ] Transactions and isolation levels, at the "what can go wrong" level · _DDIA ch 7 (month 4–5)_
 
 ### Distributed-systems basics
-- [ ] CAP in plain words, and why "pick 2" is misleading (PACELC)
-- [ ] Queues vs streams (SQS vs Kafka/Kinesis), at-least-once delivery, **idempotency**
-- [ ] Timeouts, retries with backoff + jitter, circuit breakers, back-pressure
-- [ ] Consistent hashing, at the "why it exists" level
+- [ ] Timeouts, retries with backoff + jitter, circuit breakers, back-pressure · _week 6_
+- [ ] Queues vs streams (SQS vs Kafka/Kinesis), at-least-once delivery, **idempotency** · _week 6, used in exercise 2_
+- [ ] Consistent hashing, at the "why it exists" level · _week 10_
+- [ ] CAP in plain words, and why "pick 2" is misleading (PACELC) · _intro in week 10, depth in DDIA ch 9_
 
-### Back-of-the-envelope estimation
+### Back-of-the-envelope estimation (week 1)
 - [ ] 1 day ≈ 86,400 s ≈ 10⁵ s, so **1M requests/day ≈ 12 req/s on average**. Peak is usually 2–10× the average.
 - [ ] Rough latency orders:
   - memory access ~100 ns
@@ -55,6 +65,29 @@ Tick each one only when you can explain it to someone else without notes.
 - [ ] You can estimate QPS, storage and bandwidth for any prompt in under 5 minutes
 
 **Resources:** "High Performance Browser Networking" (free online, chapters on TCP, TLS and HTTP); the AWS Builders' Library articles on *timeouts, retries and backoff with jitter* and *avoiding insurmountable queue backlogs*.
+
+---
+
+## First 12 weeks: week by week
+
+About 2 hrs/week. Exercises fall in weeks 4, 8 and 11, and each one is preceded by the prerequisites it uses.
+
+| Week | ~2 hrs on | Prerequisite covered | Done |
+|---|---|---|---|
+| 1 | Sort the prerequisite checklist (✅/🟡/🔴) + back-of-the-envelope estimation | Estimation | ☐ |
+| 2 | DDIA ch 1: reliability, scalability, maintainability | — | ☐ |
+| 3 | Your networking 🟡/🔴 gaps (e.g. DNS failover, HTTP/2 and gRPC, CDN) | Networking | ☐ |
+| 4 | **Exercise 1: URL shortener**: 45-min draft → Claude critique → revise | Uses estimation | ☐ |
+| 5 | DDIA ch 2: data models | Data: SQL vs NoSQL | ☐ |
+| 6 | AWS Builders' Library: *timeouts, retries and backoff with jitter* + *avoiding insurmountable queue backlogs* | Distributed basics: retries, queues, idempotency | ☐ |
+| 7 | DDIA ch 3: storage and retrieval + caching patterns | Data: indexes, caching | ☐ |
+| 8 | **Exercise 2: job queue / notification service** | Uses idempotency, retries | ☐ |
+| 9 | DDIA ch 5: replication | Data: replication | ☐ |
+| 10 | Consistent hashing + an introduction to CAP/PACELC | Distributed basics | ☐ |
+| 11 | **Exercise 3: distributed rate limiter** | Uses all of the above | ☐ |
+| 12 | Catch-up week: anything slipped, or re-do the weakest design cold | — | ☐ |
+
+**If a week gets busy, skip the reading, never the exercise.** The exercises show which prerequisites you're actually missing. DDIA ch 4 (encoding) is skimmed later. From month 4 the schedule continues with the [monthly exercises](#monthly-exercises) and the [reading schedule](#reading-schedule).
 
 ---
 
@@ -101,7 +134,7 @@ The topics follow the learning plan's system-design track and the phase you're i
 
 | Months | Read | Why |
 |---|---|---|
-| 1–6 | ***Designing Data-Intensive Applications*** (Kleppmann): ~1 chapter every 2 weeks. 1st-edition order: 1 Reliability/scalability → 2 Data models → 3 Storage → 4 Encoding → 5 Replication → 6 Partitioning → 7 Transactions → 8 Trouble with distributed systems → 9 Consistency and consensus → 10–11 Batch and stream. | The theory behind every design choice |
+| 1–7 | ***Designing Data-Intensive Applications*** (Kleppmann), 1st-edition chapter numbers. **Read properly (core for SRE interviews):** 1 Reliability/scalability, 3 Storage, 5 Replication, 6 Partitioning, 7 Transactions, 8 Trouble with distributed systems, 9 Consistency and consensus. **Skim (~1 hr each):** 2 Data models, 4 Encoding, 10–11 Batch and stream, 12 Future. Months 1–3 follow the 12-week schedule above (ch 1, 2, 3, 5). Then about one core chapter every 2–3 weeks: ch 6 → 7 → 8 → 9, with the skims fitted in, finishing in month 6–7. | The theory behind every design choice |
 | 7–9 | **Google SRE Book** (free, sre.google): Embracing Risk, SLOs, Monitoring Distributed Systems, Managing Incidents, Postmortem Culture, Handling Overload, Addressing Cascading Failures. **SRE Workbook**: Implementing SLOs, Alerting on SLOs. | The SRE lens: what interviewers probe in the last 10 minutes |
 | Throughout | **AWS Builders' Library** articles (one per month) + the **AWS Well-Architected Framework** pillars | Real-world patterns; Well-Architected gives a checklist for wrap-ups |
 | 10–12 | ***System Design Interview*** (Alex Xu) vol. 1 and/or ByteByteGo | Interview format and classic problems |
@@ -151,7 +184,7 @@ Then **revise the doc yourself** and add a "Revision notes" section listing what
 
 ## Milestones
 
-- [ ] Month 3: prerequisites ticked; 3 designs done; estimates done in < 5 min
-- [ ] Month 6: DDIA finished; you can explain replication and partitioning trade-offs without notes
+- [ ] Month 3 (week 12): prerequisite checklist sorted and every 🟡/🔴 item needed so far ticked; 3 designs done; estimates done in < 5 min
+- [ ] Month 7: DDIA finished (core chapters read, rest skimmed); you can explain replication and partitioning trade-offs without notes
 - [ ] Month 9: the DR design doc and postmortem are your go-to interview story
 - [ ] Month 12: 4 mocks done; a cold prompt becomes a defensible design in 45 min
