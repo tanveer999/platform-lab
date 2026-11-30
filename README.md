@@ -1,0 +1,46 @@
+# platform-lab
+
+A hands-on lab where I build the skills of a Senior SRE / Platform Engineer: production-style tools, pipelines, GitOps, observability and AI infrastructure on Kubernetes (AWS EKS and Azure AKS).
+
+**Rule:** I write the code myself first. AI (Claude Code) is used only as a reviewer and tutor. Nothing gets merged that I can't explain line by line.
+
+---
+
+## Roadmap
+
+| Phase | Months | Focus | Status |
+|---|---|---|---|
+| 1 | 1–3 | Python and Bash tooling, advanced Git, CI/CD as code | 🟡 In progress |
+| 2 | 3–5 | GitOps (Argo CD), Kubernetes internals, CKA | ⬜ |
+| 3 | 5–7 | Azure: AKS, Entra ID, Terraform `azurerm`, AZ-104 | ⬜ |
+| 4 | 7–9 | OpenTelemetry, SLOs, supply-chain security, DR game day | ⬜ |
+| 5 | 9–12 | Golden paths, AI inference on Kubernetes (vLLM + KEDA) | ⬜ |
+
+## Phase 1 exercises
+
+| # | Exercise | Brief | Done |
+|---|---|---|---|
+| 1 | TLS certificate expiry checker (Python CLI + tests) | [docs/phase-1/01-tls-checker.md](docs/phase-1/01-tls-checker.md) | ⬜ |
+| 2 | ELB 5xx investigator (Python + boto3 + tests) | [docs/phase-1/02-elb-5xx-investigator.md](docs/phase-1/02-elb-5xx-investigator.md) | ⬜ |
+| 3 | Bash: a strict, shellcheck-clean ops script | [docs/phase-1/03-bash.md](docs/phase-1/03-bash.md) | ⬜ |
+| 4 | Git: rebase, cherry-pick, bisect, reflog drills | [docs/phase-1/04-git.md](docs/phase-1/04-git.md) | ⬜ |
+| 5 | CI as code: GitHub Actions + GitLab CI template | [docs/phase-1/05-ci-as-code.md](docs/phase-1/05-ci-as-code.md) | ⬜ |
+
+## Layout
+
+```
+src/platform_lab/   Python tools (one module per tool)
+tests/              pytest tests
+scripts/            Bash scripts
+ci/                 Reusable CI templates (GitLab)
+.github/workflows/  GitHub Actions (you create this in exercise 5)
+docs/               Exercise briefs and learning notes
+```
+
+## Local setup
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e '.[dev]'
+make lint test
+```
