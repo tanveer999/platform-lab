@@ -10,7 +10,7 @@
 
 | Week | Topic | Done / Total |
 |---|---|---|
-| 1 | Arrays and hashing I | 1 / 6 |
+| 1 | Arrays and hashing I | 2 / 6 |
 | 2 | Arrays and hashing II + strings | 0 / 6 |
 | 3 | Two pointers + sliding window | 0 / 6 |
 | 4 | Stack and queue | 0 / 7 |
@@ -20,7 +20,7 @@
 | 8 | Graphs | 0 / 7 |
 | 9 | Design + SRE-style parsing | 0 / 9 |
 | 10 | Prefix sums + DP | 0 / 5 |
-| **Total** | | **1 / 66** |
+| **Total** | | **2 / 66** |
 
 **Milestones:** in the [timeline](timeline.md) (weeks 4, 8 and 12).
 
@@ -31,7 +31,7 @@
 | # | Problem | Diff | ⭐ | Status | Best time (min) | Solved alone? | Re-solve day 3 | Re-solve day 7 | Key idea (my words) |
 |---|---|---|---|---|---|---|---|---|---|
 | [1](https://leetcode.com/problems/two-sum/) | Two Sum | 🟢 | ⭐ | 🔁 | | Read solution | ☐ 2026-12-04 | ☐ 2026-12-08 | Check before insert so a number cannot be paired with itself; using a hashmap reduces time O(n²) → O(n), but with extra space O(1) → O(n); for each number, ask "have I seen `target - value` before?"; dict key is what I want to look up, and value is what it should return |
-| [217](https://leetcode.com/problems/contains-duplicate/) | Contains Duplicate | 🟢 | ⭐ | ⬜ | | | ☐ | ☐ | |
+| [217](https://leetcode.com/problems/contains-duplicate/) | Contains Duplicate | 🟢 | ⭐ | ✅ | | Y | ☐ | ☐ | Using a set helps identify duplicates, with extra space O(n); insert and search on a set are O(1) on average |
 | [242](https://leetcode.com/problems/valid-anagram/) | Valid Anagram | 🟢 | ⭐ | ⬜ | | | ☐ | ☐ | |
 | [387](https://leetcode.com/problems/first-unique-character-in-a-string/) | First Unique Character in a String | 🟢 |  | ⬜ | | | ☐ | ☐ | |
 | [383](https://leetcode.com/problems/ransom-note/) | Ransom Note | 🟢 |  | ⬜ | | | ☐ | ☐ | |
@@ -172,3 +172,4 @@ One row per attempt, re-solves included. This is where you'll see your speed imp
 | Date | # | Time (min) | Solved alone? | What went wrong / what I learned |
 |---|---|---|---|---|
 | 2026-12-01 | 1 | | Read solution | Brute force (two loops, O(n²)) worked alone; couldn't get the hashmap version, so I read the solution. Learned: check before insert, or `[3]` with target 6 returns `[0, 0]`; dict key = what you search by (`x in d.values()` is O(n)); duplicate overwrites are harmless because there's exactly one solution. |
+| 2026-12-02 | 217 | | Y | Solved alone with a set: check before add, return early on the first repeat. O(n) time, O(n) space. |
