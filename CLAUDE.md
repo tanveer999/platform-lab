@@ -40,6 +40,11 @@ Ruff: line length 100, target py311, rules `E,F,I,B,UP,S` (`S101` allowed in `te
 - `scripts/` — Bash (strict mode `set -euo pipefail`, shellcheck-clean).
 - `ci/` — reusable GitLab CI templates; `.github/workflows/` is created in exercise 5.
 - `docs/phase-1/` — exercise briefs (requirements, test checklists, concepts, notes). These are the spec.
+- `docs/timeline.md` — the only place for dates: week-by-week for Phase 1 (weeks 1–17), month-by-month after,
+  checkpoints, and a "This week" line. Other docs hold the *what* and link here; don't add schedules
+  or dates elsewhere.
+- `docs/leetcode-log.md`, `docs/practice/` (SRE practical set briefs, solutions in `practice/`),
+  `docs/system-design/` — the other learning tracks.
 - `docs/learning-log.md` — one row per study session.
 
 Design conventions from the briefs: separate pure "decide" logic from I/O (network/AWS) so it can be

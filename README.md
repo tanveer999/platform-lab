@@ -8,15 +8,17 @@ A hands-on lab where I build the skills of a Senior SRE / Platform Engineer: pro
 
 ## Roadmap
 
-| Phase | Months | Focus | Status |
-|---|---|---|---|
-| 1 | 1–3 | Python and Bash tooling, advanced Git, CI/CD as code | 🟡 In progress |
-| 2 | 3–5 | GitOps (Argo CD), Kubernetes internals, CKA | ⬜ |
-| 3 | 5–7 | Azure: AKS, Entra ID, Terraform `azurerm`, AZ-104 | ⬜ |
-| 4 | 7–9 | OpenTelemetry, SLOs, supply-chain security, DR game day | ⬜ |
-| 5 | 9–12 | Golden paths, AI inference on Kubernetes (vLLM + KEDA) | ⬜ |
+**What to do this week, and every date and checkpoint: [docs/timeline.md](docs/timeline.md).**
 
-**Parallel track:** [System design](docs/system-design/README.md): 12 monthly design docs, ~2 hrs/week, months 1–12 (0 / 12).
+| Phase | Focus | Status |
+|---|---|---|
+| 1 | Python and Bash tooling, advanced Git, CI/CD as code | 🟡 In progress |
+| 2 | GitOps (Argo CD), Kubernetes internals, CKA | ⬜ |
+| 3 | Azure: AKS, Entra ID, Terraform `azurerm`, AZ-104 | ⬜ |
+| 4 | OpenTelemetry, SLOs, supply-chain security, DR game day | ⬜ |
+| 5 | Golden paths, AI inference on Kubernetes (vLLM + KEDA) | ⬜ |
+
+**Parallel track:** [System design](docs/system-design/README.md): 12 design docs, ~2 hrs/week (0 / 12).
 
 ## Phase 1 exercises
 
@@ -27,7 +29,7 @@ A hands-on lab where I build the skills of a Senior SRE / Platform Engineer: pro
 | 3 | Bash: a strict, shellcheck-clean ops script | [docs/phase-1/03-bash.md](docs/phase-1/03-bash.md) | ⬜ |
 | 4 | Git: rebase, cherry-pick, bisect, reflog drills | [docs/phase-1/04-git.md](docs/phase-1/04-git.md) | ⬜ |
 | 5 | CI as code: GitHub Actions + GitLab CI template | [docs/phase-1/05-ci-as-code.md](docs/phase-1/05-ci-as-code.md) | ⬜ |
-| 6 | LeetCode: 66 problems over 12 weeks + SRE practical set | [docs/leetcode-log.md](docs/leetcode-log.md) | 0 / 66 |
+| 6 | LeetCode: 66 problems + SRE practical set | [docs/leetcode-log.md](docs/leetcode-log.md) | 0 / 66 |
 
 ## Layout
 
