@@ -2,7 +2,7 @@
 
 66 problems · ⭐ = 33-problem fast track · which calendar week each topic falls in: [timeline](timeline.md).
 
-**Status key:** ⬜ not started · 🟡 attempted · ✅ solved alone · 🔁 needed a hint or the solution, so re-solve on day 3 and day 7
+**Status key:** ⬜ not started · 🟡 attempted · ✅ solved alone, so re-solve once on day 7 · 🔁 needed a hint or the solution, so re-solve on day 3 and day 7
 **Solved alone?** `Y` · `Hint` · `Read solution`
 **Rules:** no AI while solving. Stuck for 25 min → ask Claude for one hint (never code) → after 10 more min, read a solution, close it, and rewrite it from memory.
 
@@ -31,7 +31,7 @@
 | # | Problem | Diff | ⭐ | Status | Best time (min) | Solved alone? | Re-solve day 3 | Re-solve day 7 | Key idea (my words) |
 |---|---|---|---|---|---|---|---|---|---|
 | [1](https://leetcode.com/problems/two-sum/) | Two Sum | 🟢 | ⭐ | 🔁 | | Read solution | ☐ 2026-12-04 | ☐ 2026-12-08 | Check before insert so a number cannot be paired with itself; using a hashmap reduces time O(n²) → O(n), but with extra space O(1) → O(n); for each number, ask "have I seen `target - value` before?"; dict key is what I want to look up, and value is what it should return |
-| [217](https://leetcode.com/problems/contains-duplicate/) | Contains Duplicate | 🟢 | ⭐ | ✅ | | Y | ☐ | ☐ | Using a set helps identify duplicates, with extra space O(n); insert and search on a set are O(1) on average |
+| [217](https://leetcode.com/problems/contains-duplicate/) | Contains Duplicate | 🟢 | ⭐ | ✅ | | Y | — | ☐ 2026-12-09 | Using a set helps identify duplicates, with extra space O(n); insert and search on a set are O(1) on average |
 | [242](https://leetcode.com/problems/valid-anagram/) | Valid Anagram | 🟢 | ⭐ | ⬜ | | | ☐ | ☐ | |
 | [387](https://leetcode.com/problems/first-unique-character-in-a-string/) | First Unique Character in a String | 🟢 |  | ⬜ | | | ☐ | ☐ | |
 | [383](https://leetcode.com/problems/ransom-note/) | Ransom Note | 🟢 |  | ⬜ | | | ☐ | ☐ | |
