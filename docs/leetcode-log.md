@@ -1,6 +1,6 @@
 # LeetCode tracker
 
-Plan, prerequisites and practice method: (12 weeks · 66 problems · ⭐ = 33-problem fast track).
+66 problems · ⭐ = 33-problem fast track · which calendar week each topic falls in: [timeline](timeline.md).
 
 **Status key:** ⬜ not started · 🟡 attempted · ✅ solved alone · 🔁 needed a hint or the solution, so re-solve on day 3 and day 7
 **Solved alone?** `Y` · `Hint` · `Read solution`
@@ -22,10 +22,7 @@ Plan, prerequisites and practice method: (12 weeks · 66 problems · ⭐ = 33-pr
 | 10 | Prefix sums + DP | 0 / 5 |
 | **Total** | | **1 / 66** |
 
-**Milestones**
-- [ ] Week 4: 20 problems done; easy problems in under 20 min
-- [ ] Week 8: 45 problems done; pattern recognised within 5 min on most problems
-- [ ] Week 12: all ⭐ problems re-solved under time (easy 20 min, medium 35 min); 4 mock interviews done
+**Milestones:** in the [timeline](timeline.md) (weeks 4, 8 and 12).
 
 ## Problems
 
@@ -154,7 +151,7 @@ Plan, prerequisites and practice method: (12 weeks · 66 problems · ⭐ = 33-pr
 
 ## SRE practical set (write these by hand in `practice/`, each with a test)
 
-Problem statements and conventions: [docs/practice/](practice/README.md). Do them in the **Order** column, each after its LeetCode week.
+Problem statements and conventions: [docs/practice/](practice/README.md). Do them in the **Order** column, each after its LeetCode week. Calendar weeks: [timeline](timeline.md).
 
 | Order | # | Exercise | After week | Status | Notes |
 |---|---|---|---|---|---|

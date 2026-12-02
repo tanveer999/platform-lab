@@ -1,7 +1,7 @@
 # Exercise 5: CI/CD as code
 
 **Goal:** replace "Jenkins configured in the UI with Bash" with pipelines that live in the repo, are reviewed and reusable.
-**Time:** ~2–3 weeks
+**Time:** Part A ~1 week in the lab. Parts B and C are done **at work**, in work hours.
 
 ## Part A: GitHub Actions (for this repo)
 
@@ -21,7 +21,7 @@ Create `ci/python-service.gitlab-ci.yml`, a **reusable template** with stages `l
 - [ ] `rules:` so deploy only runs on the default branch
 - [ ] Use it from a real project at work with `include:`
 
-## Part C: Jenkinsfile
+## Part C: Jenkinsfile (at work)
 
 - [ ] Pick one real Jenkins UI job at work and convert it to a declarative `Jenkinsfile` (stages, `environment`, `post { failure { ... } }`, credentials binding)
 - [ ] Write the before/after in the notes. This is a good interview story.

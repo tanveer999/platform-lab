@@ -21,7 +21,7 @@ Claude for hints and review only.
 | 8 | P5 | [Service startup order](p5-startup-order.md) | 8 (graphs) | Kahn's algorithm, cycle detection |
 | 9 | P7 | [`tail -f` with a regex filter](p7-tail-follow.md) | any | generators, `re`, file offsets |
 
-Budget about **3–5 hours each**, one every 1–2 weeks alongside the LeetCode plan.
+Budget about **3–5 hours each**. Which calendar week each one falls in: [timeline](../timeline.md).
 
 ## Layout and conventions
 
