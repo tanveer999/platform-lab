@@ -32,6 +32,7 @@ Don't study this whole list up front. At ~2 hrs/week, months 1–3 give you abou
 3. **Learn each topic just before the exercise that uses it.** The [timeline](../timeline.md) sets the order.
 
 Tick an item only when you can explain it to someone else without notes.
+Write up what you study as one file per topic in [`notes/`](notes/README.md).
 
 ### Networking
 - [ ] DNS resolution step by step: recursive vs authoritative, TTLs, why DNS failover is slow
@@ -55,6 +56,8 @@ Tick an item only when you can explain it to someone else without notes.
 - [ ] CAP in plain words, and why "pick 2" is misleading (PACELC) · _depth in DDIA ch 9_
 
 ### Back-of-the-envelope estimation
+Notes, worked examples and drills: [notes/estimation.md](notes/estimation.md)
+
 - [ ] 1 day ≈ 86,400 s ≈ 10⁵ s, so **1M requests/day ≈ 12 req/s on average**. Peak is usually 2–10× the average.
 - [ ] Rough latency orders:
   - memory access ~100 ns
@@ -118,7 +121,7 @@ Order and dates are in the [timeline](../timeline.md).
 | **AWS Builders' Library** articles (one per month) + the **AWS Well-Architected Framework** pillars | Real-world patterns; Well-Architected gives a checklist for wrap-ups |
 | ***System Design Interview*** (Alex Xu) vol. 1 and/or ByteByteGo | Interview format and classic problems |
 
-Write 3–5 bullet notes per chapter in `designs/reading-notes.md`, in your own words.
+Write DDIA notes per chapter in [`notes/ddia/`](notes/ddia/README.md) (one file per chapter, in your own words). Notes on other reading go in [`notes/`](notes/README.md).
 
 ---
 

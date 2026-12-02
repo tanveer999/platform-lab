@@ -17,6 +17,10 @@ In practice:
 - When reviewing, check the work against the exercise brief's requirements and "Done when" checklist
   in `docs/phase-1/NN-*.md`.
 - Housekeeping (docs, Makefile tweaks, repo config) is fine when asked.
+- **Keep learning to the current week.** When explaining or recommending study material, cover only what
+  the current week in `docs/timeline.md` needs. If a topic is scheduled for a later week (e.g. a later DDIA
+  chapter, design exercise or phase), don't teach or add it now: add a short note instead, such as
+  "covered later in DDIA ch 6 (see timeline)".
 
 ## Commands
 
@@ -44,7 +48,9 @@ Ruff: line length 100, target py311, rules `E,F,I,B,UP,S` (`S101` allowed in `te
   checkpoints, and a "This week" line. Other docs hold the *what* and link here; don't add schedules
   or dates elsewhere.
 - `docs/leetcode-log.md`, `docs/practice/` (SRE practical set briefs, solutions in `practice/`),
-  `docs/system-design/` — the other learning tracks.
+  `docs/system-design/` — the other learning tracks. System-design concept notes live in
+  `docs/system-design/notes/` (one file per topic, indexed in its `README.md`; DDIA one file per
+  chapter in `notes/ddia/`); designs in `designs/`.
 - `docs/learning-log.md` — one row per study session.
 
 Design conventions from the briefs: separate pure "decide" logic from I/O (network/AWS) so it can be
