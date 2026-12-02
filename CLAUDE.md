@@ -51,6 +51,9 @@ Ruff: line length 100, target py311, rules `E,F,I,B,UP,S` (`S101` allowed in `te
   `docs/system-design/` — the other learning tracks. System-design concept notes live in
   `docs/system-design/notes/` (one file per topic, indexed in its `README.md`; DDIA one file per
   chapter in `notes/ddia/`); designs in `designs/`.
+- When logging a LeetCode problem in `docs/leetcode-log.md`: ✅ (solved alone) gets one re-solve on
+  day 7 (day-3 cell `—`); 🔁 (hint or solution) gets re-solves on day 3 and day 7. The "Key idea"
+  column is the owner's own words; never write it for them.
 - `docs/learning-log.md` — one row per study session.
 
 Design conventions from the briefs: separate pure "decide" logic from I/O (network/AWS) so it can be
