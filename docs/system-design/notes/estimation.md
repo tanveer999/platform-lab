@@ -71,6 +71,14 @@ Split QPS by the ratio the prompt gives (e.g. 10:1). Reads can be cached and rep
 
 > **Storage = items per day × size per item × days kept × overheads**
 
+**Storage comes from writes, not responses.** Reads only send existing data out (that's bandwidth).
+Only writes add data to disk:
+
+> **Writes/day = requests/day × write share**, e.g. 9:1 read:write → writes are 1/10 of requests
+
+Then **size per write** is its own assumption (what one write saves, e.g. a ~1 KB row). The response
+size doesn't tell you this.
+
 Overheads that are easy to forget:
 - **Replication ×3**: most databases keep three copies (e.g. a 3-member replica set).
 - **Indexes and metadata**: +20–50%.
@@ -89,14 +97,53 @@ Overheads that are easy to forget:
 
 ## 4. Bandwidth
 
-> **Bandwidth = QPS × bytes per request (or response)**
+How many bytes per second cross the network. Storage is data at rest; bandwidth is data moving.
 
-Do ingress and egress separately; reads usually dominate egress.
+> **Bandwidth = QPS × bytes per request (or response)**
 
 **Example:** 300 req/s × 50 KB response = 15 MB/s → × 8 = **120 Mbps**. One NIC handles that easily.
 
-- **Bytes vs bits:** storage is in bytes (B), network links are rated in bits (b). Multiply by 8.
-- Bandwidth drives **cost**: internet egress and cross-AZ traffic are billed. Worth mentioning.
+### Egress vs ingress
+
+| Direction | What travels | Size to use |
+|---|---|---|
+| **Egress** (out, to users) | responses | response size |
+| **Ingress** (in, from users) | requests: headers, plus the body for writes | request size |
+
+- Most apps serve far more than they receive, so **egress usually dominates**. Exception: upload-heavy
+  services (media, files), where ingress is the big number.
+- **Storage comes from writes; bandwidth comes from every request and response.**
+
+### Average vs peak
+
+| Use | Number | Why |
+|---|---|---|
+| **Sizing** links, LBs, NICs | **peak** | the network must not saturate at the busiest moment |
+| **Cost** (billed per GB) | **average** → total per day/month | you pay for total volume, not the busiest second |
+
+### Bytes vs bits
+
+- Storage uses **bytes (B)**; network links are rated in **bits (b)**. **× 8** to go from bytes to bits.
+- Write units carefully: **MB/s** (megabytes) vs **Mbps** (megabits). Mixing them up is an 8× error.
+- **1 Gbps ≈ 125 MB/s.**
+
+### Per second ↔ per day ↔ per month
+
+The same 10⁵ trick as QPS, in both directions:
+
+- **Per second → per day** (for cost): 4 MB/s × 10⁵ s = 4 × 10¹¹ B = **400 GB/day** → × 30 ≈ **12 TB/month**.
+- **Per day → per second** (prompt gives a daily volume): 1 TB/day ÷ 10⁵ s = 10¹² ÷ 10⁵ = 10⁷ B/s = **10 MB/s**.
+- Rule of thumb: **1 MB/s sustained ≈ 100 GB/day ≈ 3 TB/month.**
+
+### Draw a conclusion
+
+- **Does it fit?** Compare peak with the link: 96 Mbps is ~1% of a 10 Gbps link, so not a concern.
+  Bandwidth drives the design only at video, file or log scale (hundreds of MB/s and up).
+- **What does it cost?** Internet egress and cross-AZ traffic are billed per GB; a large monthly egress
+  number is a reason to mention a CDN. Cost in depth is covered later, in the designs (see timeline).
+
+Example answer: *"Egress: 2,000 × 2 KB = 4 MB/s average, × 3 → 12 MB/s peak ≈ 96 Mbps. Ingress is under a
+third of that. ~400 GB/day, ~12 TB/month of egress: tiny for the network, but worth a CDN for the cost."*
 
 ---
 
@@ -138,7 +185,10 @@ What it tells you:
 
 - Sizing for average instead of peak
 - Forgetting replication ×3 in storage
-- Mixing up bits and bytes
+- Counting every request (or every response) as stored data, instead of only the writes
+- Skipping the per-day line: per year is much easier to get wrong without it
+- Mixing up bits and bytes (MB/s vs Mbps)
+- Sizing bandwidth from average, or costing it from peak (size from peak, cost from average)
 - False precision (347.2 req/s adds nothing)
 - Not stating assumptions
 
@@ -153,4 +203,41 @@ What it tells you:
 3. 50M notifications/day: average and peak sends/s
 4. 20M active Prometheus series, scraped every 15 s, ~1.5 bytes per sample after compression, kept 13 months
 
+### Drill 1 worked answer
+
+Assumptions: peak 3× average (consumer app, one main time zone), 9:1 read:write, 1 KB per write,
++50% for indexes, 3 copies.
+
+| | Working | Answer |
+|---|---|---|
+| Requests/day | 10⁷ users × 20 | 2 × 10⁸ |
+| Average QPS | 2 × 10⁸ ÷ 10⁵ | 2,000 req/s |
+| Peak QPS | 2,000 × 3 | 6,000 req/s |
+| Writes/day | 2 × 10⁸ × 1/10 | 2 × 10⁷ |
+| Storage per day | 2 × 10⁷ × 10³ B = 2 × 10¹⁰ B | 20 GB |
+| Storage per year | 20 GB × 400 | 8 TB |
+| Per copy | 8 TB × 1.5 | 12 TB |
+| Total | 12 TB × 3 | 36 TB |
+| Egress, average | 2,000 req/s × 2 KB = 4 MB/s → × 8 | 32 Mbps |
+| Egress, peak | 6,000 req/s × 2 KB = 12 MB/s → × 8 | 96 Mbps |
+
+First attempt stored every request at the 2 KB response size: 720 TB, **20× too high**
+(10× from storing reads, 2× from using the response size). Storage comes from writes; bandwidth comes
+from responses.
+
 Then sanity-check one real system: estimate a metric you can look up (ALB request count, log ingest, series count) and compare. Within 2–3× is good.
+
+---
+
+## Keep in mind (lessons from my drills)
+
+1. **Write assumptions first**, in one line: peak factor, read:write ratio, size per write, retention.
+2. **Explain the peak factor.** "3× because users are mostly in one time zone", not just "3×".
+3. **Storage comes from writes only.** Reads don't add data. I stored every request and got 10× too much.
+4. **Size per write is its own guess.** Don't reuse the response size: a 2 KB response isn't a 2 KB row.
+5. **Never skip the per-day line.** Going straight to per year, I got 2 TB instead of 8 TB.
+6. **One line per step**, with exponents: per day → per year → per copy → total. Bare answers can't be checked.
+7. **Say "per copy", not "per node".** Each replica holds the full data.
+8. **Label bandwidth**: average or peak, and Mbps (bits) vs MB/s (bytes). 96 Mbps alone is ambiguous.
+9. **Pick round ratios.** 9:1 makes writes exactly 1/10, which keeps the maths easy.
+10. **Sanity-check the result.** If it looks huge, ask which assumption is inflating it.
