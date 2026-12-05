@@ -30,7 +30,7 @@
 
 | # | Problem | Diff | ⭐ | Status | Best time (min) | Solved alone? | Re-solve day 3 | Re-solve day 7 | Key idea (my words) |
 |---|---|---|---|---|---|---|---|---|---|
-| [1](https://leetcode.com/problems/two-sum/) | Two Sum | 🟢 | ⭐ | 🔁 | | Read solution | ☐ 2026-12-04 | ☐ 2026-12-08 | Check before insert so a number cannot be paired with itself; using a hashmap reduces time O(n²) → O(n), but with extra space O(1) → O(n); for each number, ask "have I seen `target - value` before?"; dict key is what I want to look up, and value is what it should return |
+| [1](https://leetcode.com/problems/two-sum/) | Two Sum | 🟢 | ⭐ | 🔁 | | Read solution | ☑ 2026-12-05 | ☐ 2026-12-08 | Check before insert so a number cannot be paired with itself; using a hashmap reduces time O(n²) → O(n), but with extra space O(1) → O(n); for each number, ask "have I seen `target - value` before?"; dict key is what I want to look up, and value is what it should return |
 | [217](https://leetcode.com/problems/contains-duplicate/) | Contains Duplicate | 🟢 | ⭐ | ✅ | | Y | — | ☐ 2026-12-09 | Using a set helps identify duplicates, with extra space O(n); insert and search on a set are O(1) on average |
 | [242](https://leetcode.com/problems/valid-anagram/) | Valid Anagram | 🟢 | ⭐ | ✅ | | Y | — | ☐ 2026-12-12 | dict counts chars, O(n) time, O(1) space because lower case alphabets are fixed 26 character |
 | [387](https://leetcode.com/problems/first-unique-character-in-a-string/) | First Unique Character in a String | 🟢 |  | ✅ | | Y | — | ☐ 2026-12-12 | same logic as earlier problems, store the character count in a dict for O(1) lookup on avg; time is O(n), space is O(1) since lowercase alphabets are fixed |
@@ -174,4 +174,5 @@ One row per attempt, re-solves included. This is where you'll see your speed imp
 | 2026-12-01 | 1 | | Read solution | Brute force (two loops, O(n²)) worked alone; couldn't get the hashmap version, so I read the solution. Learned: check before insert, or `[3]` with target 6 returns `[0, 0]`; dict key = what you search by (`x in d.values()` is O(n)); duplicate overwrites are harmless because there's exactly one solution. |
 | 2026-12-02 | 217 | | Y | Solved alone with a set: check before add, return early on the first repeat. O(n) time, O(n) space. |
 | 2026-12-05 | 242 | | Y | Solved alone with two count dicts: return early if lengths differ, then compare counts key by key. |
+| 2026-12-05 | 1 | | Y | Day-3 re-solve, no help. Hashmap of num → index, check before insert, returns `[]` if no pair. Fixed all points from the first review (unused var, else after return, missing return, index order). |
 | 2026-12-05 | 387 | | Y | Solved alone: one pass to count chars in a dict, a second pass over the string with `enumerate` returns the first index whose count is 1; `-1` if none. |
