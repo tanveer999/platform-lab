@@ -13,8 +13,11 @@ from platform_lab.tls_check import classify
     ("days_left", "expected"),
     [
         (90, "OK"),
-        (30, "WARN"),  # boundary: decide whether 30 is WARN or OK, then make the test say so
+        (31, "OK"),
+        (30, "WARN"),  # boundary: 30 is WARN
+        (8, "WARN"),
         (7, "CRIT"),
+        (0, "CRIT"),
         (-1, "CRIT"),  # already expired
     ],
 )

@@ -33,7 +33,13 @@ def fetch_not_after(host: str, port: int = 443, timeout: float = 5.0) -> datetim
 
 def classify(days_left: int, warn_days: int = 30, crit_days: int = 7) -> str:
     """Return "OK", "WARN" or "CRIT" for a given number of days left."""
-    raise NotImplementedError
+
+    if days_left <= crit_days:
+        return "CRIT"
+    if days_left <= warn_days:
+        return "WARN"
+
+    return "OK"
 
 
 def check_host(host: str, port: int, now: datetime, warn_days: int, crit_days: int) -> CertResult:

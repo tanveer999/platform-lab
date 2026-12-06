@@ -48,4 +48,8 @@
 
 ## Notes / what I learned
 
-_(fill in as you go)_
+1. Exact 30 is WARN and 7 is CRIT as `<=` is used for comparison
+2. CRIT is checked first otherwise it would have been caught by WARN, because every value ≤ 7 is also ≤ 30. 
+   Example: 5
+   - If warn is mentioned first then this would return WARN which is wrong
+   - If crit is mentioned first then this would return CRIT which is correct
