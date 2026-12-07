@@ -2,7 +2,7 @@
 
 66 problems · ⭐ = 33-problem fast track · which calendar week each topic falls in: [timeline](timeline.md).
 
-**Status key:** ⬜ not started · 🟡 attempted · ✅ solved alone · 🔁 needed a hint or the solution, so re-solve on day 3 and day 7
+**Status key:** ⬜ not started · 🟡 attempted · ✅ solved alone, so re-solve once on day 7 · 🔁 needed a hint or the solution, so re-solve on day 3 and day 7
 **Solved alone?** `Y` · `Hint` · `Read solution`
 **Rules:** no AI while solving. Stuck for 25 min → ask Claude for one hint (never code) → after 10 more min, read a solution, close it, and rewrite it from memory.
 
@@ -10,7 +10,7 @@
 
 | Week | Topic | Done / Total |
 |---|---|---|
-| 1 | Arrays and hashing I | 1 / 6 |
+| 1 | Arrays and hashing I | 6 / 6 |
 | 2 | Arrays and hashing II + strings | 0 / 6 |
 | 3 | Two pointers + sliding window | 0 / 6 |
 | 4 | Stack and queue | 0 / 7 |
@@ -20,7 +20,7 @@
 | 8 | Graphs | 0 / 7 |
 | 9 | Design + SRE-style parsing | 0 / 9 |
 | 10 | Prefix sums + DP | 0 / 5 |
-| **Total** | | **1 / 66** |
+| **Total** | | **6 / 66** |
 
 **Milestones:** in the [timeline](timeline.md) (weeks 4, 8 and 12).
 
@@ -30,12 +30,12 @@
 
 | # | Problem | Diff | ⭐ | Status | Best time (min) | Solved alone? | Re-solve day 3 | Re-solve day 7 | Key idea (my words) |
 |---|---|---|---|---|---|---|---|---|---|
-| [1](https://leetcode.com/problems/two-sum/) | Two Sum | 🟢 | ⭐ | 🔁 | | Read solution | ☐ 2026-12-04 | ☐ 2026-12-08 | Check before insert so a number cannot be paired with itself; using a hashmap reduces time O(n²) → O(n), but with extra space O(1) → O(n); for each number, ask "have I seen `target - value` before?"; dict key is what I want to look up, and value is what it should return |
-| [217](https://leetcode.com/problems/contains-duplicate/) | Contains Duplicate | 🟢 | ⭐ | ⬜ | | | ☐ | ☐ | |
-| [242](https://leetcode.com/problems/valid-anagram/) | Valid Anagram | 🟢 | ⭐ | ⬜ | | | ☐ | ☐ | |
-| [387](https://leetcode.com/problems/first-unique-character-in-a-string/) | First Unique Character in a String | 🟢 |  | ⬜ | | | ☐ | ☐ | |
-| [383](https://leetcode.com/problems/ransom-note/) | Ransom Note | 🟢 |  | ⬜ | | | ☐ | ☐ | |
-| [1189](https://leetcode.com/problems/maximum-number-of-balloons/) | Maximum Number of Balloons | 🟢 |  | ⬜ | | | ☐ | ☐ | |
+| [1](https://leetcode.com/problems/two-sum/) | Two Sum | 🟢 | ⭐ | 🔁 | | Read solution | ☑ 2026-12-05 | ☐ 2026-12-08 | Check before insert so a number cannot be paired with itself; using a hashmap reduces time O(n²) → O(n), but with extra space O(1) → O(n); for each number, ask "have I seen `target - value` before?"; dict key is what I want to look up, and value is what it should return |
+| [217](https://leetcode.com/problems/contains-duplicate/) | Contains Duplicate | 🟢 | ⭐ | ✅ | | Y | — | ☐ 2026-12-09 | Using a set helps identify duplicates, with extra space O(n); insert and search on a set are O(1) on average |
+| [242](https://leetcode.com/problems/valid-anagram/) | Valid Anagram | 🟢 | ⭐ | ✅ | | Y | — | ☐ 2026-12-12 | dict counts chars, O(n) time, O(1) space because lower case alphabets are fixed 26 character |
+| [387](https://leetcode.com/problems/first-unique-character-in-a-string/) | First Unique Character in a String | 🟢 |  | ✅ | | Y | — | ☐ 2026-12-12 | same logic as earlier problems, store the character count in a dict for O(1) lookup on avg; time is O(n), space is O(1) since lowercase alphabets are fixed |
+| [383](https://leetcode.com/problems/ransom-note/) | Ransom Note | 🟢 |  | ✅ | | Y | — | ☐ 2026-12-13 | same as earlier problems, maintain the count of the characters, but used a list instead of a dict because the lowercase alphabet is fixed |
+| [1189](https://leetcode.com/problems/maximum-number-of-balloons/) | Maximum Number of Balloons | 🟢 |  | ✅ | | Y | — | ☐ 2026-12-13 | Again, to complete the count of each variable in balloon and also in text, and then compare |
 
 ### Week 2: Arrays and hashing II + strings
 
@@ -172,3 +172,9 @@ One row per attempt, re-solves included. This is where you'll see your speed imp
 | Date | # | Time (min) | Solved alone? | What went wrong / what I learned |
 |---|---|---|---|---|
 | 2026-12-01 | 1 | | Read solution | Brute force (two loops, O(n²)) worked alone; couldn't get the hashmap version, so I read the solution. Learned: check before insert, or `[3]` with target 6 returns `[0, 0]`; dict key = what you search by (`x in d.values()` is O(n)); duplicate overwrites are harmless because there's exactly one solution. |
+| 2026-12-02 | 217 | | Y | Solved alone with a set: check before add, return early on the first repeat. O(n) time, O(n) space. |
+| 2026-12-05 | 242 | | Y | Solved alone with two count dicts: return early if lengths differ, then compare counts key by key. |
+| 2026-12-05 | 1 | | Y | Day-3 re-solve, no help. Hashmap of num → index, check before insert, returns `[]` if no pair. Fixed all points from the first review (unused var, else after return, missing return, index order). |
+| 2026-12-05 | 387 | | Y | Solved alone: one pass to count chars in a dict, a second pass over the string with `enumerate` returns the first index whose count is 1; `-1` if none. |
+| 2026-12-06 | 383 | | Y | Solved alone: return early if the note is longer than the magazine, count magazine chars in a 26-slot list (`ord(c) - ord('a')`), then decrement for each note char and return `False` when a count is already 0. |
+| 2026-12-06 | 1189 | | Y | Solved alone: count the letters of "balloon" and of the text in two dicts, then loop subtracting one balloon's worth of letters per pass until a letter runs short. Review: the `return` after `while True` is unreachable; per-letter `//` and `min` would avoid the loop. |
