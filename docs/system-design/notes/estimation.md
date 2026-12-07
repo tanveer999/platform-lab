@@ -194,6 +194,8 @@ What it tells you:
 - Giving only the average for a rate (ingest, QPS) when the system must be sized for the peak
 - Not saying whether a storage figure is one copy or the total, or before or after compression
 - Using a peak multiple (2–10×) for batched or scheduled traffic (campaigns, cron jobs, daily digests)
+- Jumping straight to storage and skipping the per-second rate and bandwidth
+- Not saying whether a byte rate is compressed on disk or uncompressed over the network
 
 ---
 
@@ -261,6 +263,24 @@ First attempt stopped at 3× (1,500/s), more than 10× too low for campaign traf
 fits traffic that follows a daily curve; for scheduled or batched traffic, work the peak out from the
 burst: **items in the burst ÷ seconds in the burst**. Handling the burst is design 2 (see timeline).
 
+### Drill 4 worked answer
+
+Assumptions: fixed 15 s scrape interval, 1.5 B per sample after compression, 13 months ≈ 400 days,
+×2 for backup snapshots (or an HA pair scraping the same targets).
+
+| | Working | Answer |
+|---|---|---|
+| Samples/s | 2 × 10⁷ series ÷ 15 s | ~1.3M/s, flat |
+| Write rate (to disk) | 1.3 × 10⁶ × 1.5 B | ~2 MB/s |
+| Samples/day | 2 × 10⁷ × 4/min × 60 × 24 ≈ 2 × 10⁷ × 6,000 | ~1.2 × 10¹¹ |
+| Storage per day | 1.2 × 10¹¹ × 1.5 B | ~180 GB |
+| 13 months, per copy | 180 GB × 400 | ~72 TB |
+| Total | 72 TB × 2 | ~144 TB |
+
+Cross-check: 180 GB/day ÷ 10⁵ s ≈ 1.8 MB/s, matching the write rate. No peak: scrapes run on a fixed
+interval, so the rate is flat; in metrics systems "peak" means a jump in series count (design 9, see
+timeline). First attempt skipped samples/s and bytes/s, and didn't say the 2 MB/s is compressed, to disk.
+
 Then sanity-check one real system: estimate a metric you can look up (ALB request count, log ingest, series count) and compare. Within 2–3× is good.
 
 ---
@@ -282,3 +302,7 @@ Then sanity-check one real system: estimate a metric you can look up (ALB reques
 13. **Answer every part of the prompt.** I skipped the archive until asked.
 14. **Ask how the traffic arrives.** Spread over the day → peak multiple. Batched → items in the burst ÷ seconds
     in the burst. My 3× guess for notifications was over 10× too low for a campaign.
+15. **Fixed-rate traffic has no peak.** Scrapes, heartbeats and cron ticks are flat; what grows is the count
+    of things (series, hosts), so estimate that instead.
+16. **Cross-check with a second route.** Per-second × 10⁵ should match per-day; if not, one line is wrong.
+17. **Say where a byte rate is measured**: to disk (compressed) or over the network (raw).
