@@ -11,7 +11,7 @@
 | Week | Topic | Done / Total |
 |---|---|---|
 | 1 | Arrays and hashing I | 6 / 6 |
-| 2 | Arrays and hashing II + strings | 0 / 6 |
+| 2 | Arrays and hashing II + strings | 1 / 6 |
 | 3 | Two pointers + sliding window | 0 / 6 |
 | 4 | Stack and queue | 0 / 7 |
 | 5 | Binary search + linked lists | 0 / 7 |
@@ -20,7 +20,7 @@
 | 8 | Graphs | 0 / 7 |
 | 9 | Design + SRE-style parsing | 0 / 9 |
 | 10 | Prefix sums + DP | 0 / 5 |
-| **Total** | | **6 / 66** |
+| **Total** | | **7 / 66** |
 
 **Milestones:** in the [timeline](timeline.md) (weeks 4, 8 and 12).
 
@@ -45,7 +45,7 @@
 | [347](https://leetcode.com/problems/top-k-frequent-elements/) | Top K Frequent Elements | 🟡 | ⭐ | ⬜ | | | ☐ | ☐ | |
 | [238](https://leetcode.com/problems/product-of-array-except-self/) | Product of Array Except Self | 🟡 |  | ⬜ | | | ☐ | ☐ | |
 | [128](https://leetcode.com/problems/longest-consecutive-sequence/) | Longest Consecutive Sequence | 🟡 | ⭐ | ⬜ | | | ☐ | ☐ | |
-| [205](https://leetcode.com/problems/isomorphic-strings/) | Isomorphic Strings | 🟢 |  | ⬜ | | | ☐ | ☐ | |
+| [205](https://leetcode.com/problems/isomorphic-strings/) | Isomorphic Strings | 🟢 |  | 🔁 | | Hint | ☐ 2026-12-10 | ☐ 2026-12-14 | compare mapping in both direction i.e. s <-> t and t<->s |
 | [929](https://leetcode.com/problems/unique-email-addresses/) | Unique Email Addresses | 🟢 |  | ⬜ | | | ☐ | ☐ | |
 
 ### Week 3: Two pointers + sliding window
@@ -178,3 +178,4 @@ One row per attempt, re-solves included. This is where you'll see your speed imp
 | 2026-12-05 | 387 | | Y | Solved alone: one pass to count chars in a dict, a second pass over the string with `enumerate` returns the first index whose count is 1; `-1` if none. |
 | 2026-12-06 | 383 | | Y | Solved alone: return early if the note is longer than the magazine, count magazine chars in a 26-slot list (`ord(c) - ord('a')`), then decrement for each note char and return `False` when a count is already 0. |
 | 2026-12-06 | 1189 | | Y | Solved alone: count the letters of "balloon" and of the text in two dicts, then loop subtracting one balloon's worth of letters per pass until a letter runs short. Review: the `return` after `while True` is unreachable; per-letter `//` and `min` would avoid the loop. |
+| 2026-12-07 | 205 | | Hint | First try compared sorted character counts, which ignores position (`"bbbaaaba"` / `"aaabbbba"` passed wrongly). After a hint: two dicts, s → t and t → s, checked at each index. Review: `return false` should be `False` (never reached on LeetCode since lengths are equal); `zip(s, t)` reads cleaner than indexing. |
