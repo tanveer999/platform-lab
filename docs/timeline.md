@@ -7,8 +7,8 @@ problem lists, trackers) and link back to this file.
 **Weekly budget:** ~10 hrs: ~8 on the phases (of which ~4 is LeetCode / SRE practice) + ~2 on system design.
 Exercise 5 Parts B and C (GitLab CI template, Jenkinsfile) are done **at work** and aren't counted here.
 
-> **This week → Week 1 (30 Nov – 6 Dec):** Exercise 1 (TLS checker: `classify()` + its test) · LeetCode: arrays and hashing I ·
-> System design: sort the prerequisite checklist + estimation.
+> **This week → Week 2 (7 – 13 Dec):** Exercise 1 (TLS checker: `check_host()` + its tests) · LeetCode: arrays and hashing II + strings ·
+> System design: DDIA ch 1.
 > _Update this line every Monday._
 
 ---
