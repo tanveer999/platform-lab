@@ -193,6 +193,7 @@ What it tells you:
 - Not stating assumptions
 - Giving only the average for a rate (ingest, QPS) when the system must be sized for the peak
 - Not saying whether a storage figure is one copy or the total, or before or after compression
+- Using a peak multiple (2–10×) for batched or scheduled traffic (campaigns, cron jobs, daily digests)
 
 ---
 
@@ -245,6 +246,21 @@ First attempt got the numbers right but left out: replicas in the hot store, com
 ingest, peak ingest, and the archive. Archive is ~13× the hot tier, which is why it goes to cheaper
 storage. How to tier and buffer it is design 7 (see timeline).
 
+### Drill 3 worked answer
+
+Assumptions: organic notifications (order updates, replies) peak at 3× average; campaigns are batched,
+e.g. 10M of the 50M sent within 10 minutes.
+
+| | Working | Answer |
+|---|---|---|
+| Average | 5 × 10⁷ ÷ 10⁵ | 500/s |
+| Organic peak | 500 × 3 | ~1,500/s |
+| Campaign burst | 10⁷ ÷ 600 s | ~17k/s (~33× average) |
+
+First attempt stopped at 3× (1,500/s), more than 10× too low for campaign traffic. A peak factor only
+fits traffic that follows a daily curve; for scheduled or batched traffic, work the peak out from the
+burst: **items in the burst ÷ seconds in the burst**. Handling the burst is design 2 (see timeline).
+
 Then sanity-check one real system: estimate a metric you can look up (ALB request count, log ingest, series count) and compare. Within 2–3× is good.
 
 ---
@@ -264,3 +280,5 @@ Then sanity-check one real system: estimate a metric you can look up (ALB reques
 11. **Rates have an average and a peak.** Give both for ingest and QPS: incidents spike logs exactly when they matter.
 12. **Say what a storage number means**: one copy or total, before or after compression.
 13. **Answer every part of the prompt.** I skipped the archive until asked.
+14. **Ask how the traffic arrives.** Spread over the day → peak multiple. Batched → items in the burst ÷ seconds
+    in the burst. My 3× guess for notifications was over 10× too low for a campaign.
