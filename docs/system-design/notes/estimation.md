@@ -191,6 +191,8 @@ What it tells you:
 - Sizing bandwidth from average, or costing it from peak (size from peak, cost from average)
 - False precision (347.2 req/s adds nothing)
 - Not stating assumptions
+- Giving only the average for a rate (ingest, QPS) when the system must be sized for the peak
+- Not saying whether a storage figure is one copy or the total, or before or after compression
 
 ---
 
@@ -225,6 +227,24 @@ First attempt stored every request at the 2 KB response size: 720 TB, **20× too
 (10× from storing reads, 2× from using the response size). Storage comes from writes; bandwidth comes
 from responses.
 
+### Drill 2 worked answer
+
+Assumptions: 5 TB/day is what lands on disk (after compression), 1 replica in the hot store, +20% headroom
+for spikes, peak ingest 3× average, archive in S3 (durability included, no extra copies), the 1 year
+includes the 30 hot days.
+
+| | Working | Answer |
+|---|---|---|
+| Hot, per copy | 5 TB × 30 = 150 TB → × 1.2 | 180 TB |
+| Hot, total | 180 TB × 2 | 360 TB |
+| Ingest, average | 5 × 10¹² B ÷ 10⁵ s = 5 × 10⁷ B/s → × 8 | 50 MB/s (400 Mbps) |
+| Ingest, peak | 50 MB/s × 3 | 150 MB/s |
+| Archive | 5 TB × 400 | ~2 PB/year |
+
+First attempt got the numbers right but left out: replicas in the hot store, compression, the steps for
+ingest, peak ingest, and the archive. Archive is ~13× the hot tier, which is why it goes to cheaper
+storage. How to tier and buffer it is design 7 (see timeline).
+
 Then sanity-check one real system: estimate a metric you can look up (ALB request count, log ingest, series count) and compare. Within 2–3× is good.
 
 ---
@@ -241,3 +261,6 @@ Then sanity-check one real system: estimate a metric you can look up (ALB reques
 8. **Label bandwidth**: average or peak, and Mbps (bits) vs MB/s (bytes). 96 Mbps alone is ambiguous.
 9. **Pick round ratios.** 9:1 makes writes exactly 1/10, which keeps the maths easy.
 10. **Sanity-check the result.** If it looks huge, ask which assumption is inflating it.
+11. **Rates have an average and a peak.** Give both for ingest and QPS: incidents spike logs exactly when they matter.
+12. **Say what a storage number means**: one copy or total, before or after compression.
+13. **Answer every part of the prompt.** I skipped the archive until asked.
