@@ -58,14 +58,14 @@ Write up what you study as one file per topic in [`notes/`](notes/README.md).
 ### Back-of-the-envelope estimation
 Notes, worked examples and drills: [notes/estimation.md](notes/estimation.md)
 
-- [ ] 1 day ≈ 86,400 s ≈ 10⁵ s, so **1M requests/day ≈ 12 req/s on average**. Peak is usually 2–10× the average.
-- [ ] Rough latency orders:
+- [x] 1 day ≈ 86,400 s ≈ 10⁵ s, so **1M requests/day ≈ 12 req/s on average**. Peak is usually 2–10× the average.
+- [x] Rough latency orders:
   - memory access ~100 ns
   - SSD random read ~0.1 ms
   - round trip within an AZ/region < 1–2 ms
   - cross-continent round trip ~100–150 ms
-- [ ] Storage maths: requests/day × bytes/request × retention days. Then add replication (×3) and indexes.
-- [ ] You can estimate QPS, storage and bandwidth for any prompt in under 5 minutes
+- [x] Storage maths: writes/day × bytes per write × retention days (storage comes from writes, not every request). Then add replication (×3) and indexes.
+- [x] You can estimate QPS, storage and bandwidth for any prompt in under 5 minutes
 
 **Resources:** "High Performance Browser Networking" (free online, chapters on TCP, TLS and HTTP); the AWS Builders' Library articles on *timeouts, retries and backoff with jitter* and *avoiding insurmountable queue backlogs*.
 
@@ -162,7 +162,7 @@ Then **revise the doc yourself** and add a "Revision notes" section listing what
 | 11 | LLM inference platform | ☐ | ☐ | ☐ | | |
 | 12 | Mock 1 ☐ · Mock 2 ☐ · Mock 3 ☐ · Mock 4 ☐ | | | | | |
 
-**Prerequisites done:** ☐ Networking · ☐ Data · ☐ Distributed basics · ☐ Estimation
+**Prerequisites done:** ☐ Networking · ☐ Data · ☐ Distributed basics · ✅ Estimation
 
 ## Milestones
 
