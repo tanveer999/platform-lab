@@ -54,7 +54,6 @@ Ruff: line length 100, target py311, rules `E,F,I,B,UP,S` (`S101` allowed in `te
 - When logging a LeetCode problem in `docs/leetcode-log.md`: ✅ (solved alone) gets one re-solve on
   day 7 (day-3 cell `—`); 🔁 (hint or solution) gets re-solves on day 3 and day 7. The "Key idea"
   column is the owner's own words; never write it for them.
-- `docs/learning-log.md` — one row per study session.
 
 Design conventions from the briefs: separate pure "decide" logic from I/O (network/AWS) so it can be
 unit tested; tools report per-item failures as `ERROR` instead of crashing; results to stdout, logs

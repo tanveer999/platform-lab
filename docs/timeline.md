@@ -79,6 +79,6 @@ Phase details: [README roadmap](../README.md#roadmap) · design prompts: [system
 
 ---
 
-**Where to record progress:** sessions → [learning-log.md](learning-log.md) · problems →
+**Where to record progress:** problems →
 [leetcode-log.md](leetcode-log.md) · designs → [system-design/README.md](system-design/README.md#tracker) ·
 exercises → [README](../README.md#phase-1-exercises).
