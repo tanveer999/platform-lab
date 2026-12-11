@@ -5,6 +5,7 @@
 **Status key:** ⬜ not started · 🟡 attempted · ✅ solved alone, so re-solve once on day 7 · 🔁 needed a hint or the solution, so re-solve on day 3 and day 7
 **Solved alone?** `Y` · `Hint` · `Read solution`
 **Rules:** no AI while solving. Stuck for 25 min → ask Claude for one hint (never code) → after 10 more min, read a solution, close it, and rewrite it from memory.
+**Before coding:** read the constraints and choose your target complexity ([cheat sheet](leetcode-complexity-from-constraints.md)).
 
 ## Progress
 
