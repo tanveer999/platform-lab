@@ -12,7 +12,7 @@
 | Week | Topic | Done / Total |
 |---|---|---|
 | 1 | Arrays and hashing I | 6 / 6 |
-| 2 | Arrays and hashing II + strings | 2 / 6 |
+| 2 | Arrays and hashing II + strings | 3 / 6 |
 | 3 | Two pointers + sliding window | 0 / 6 |
 | 4 | Stack and queue | 0 / 7 |
 | 5 | Binary search + linked lists | 0 / 7 |
@@ -21,7 +21,7 @@
 | 8 | Graphs | 0 / 7 |
 | 9 | Design + SRE-style parsing | 0 / 9 |
 | 10 | Prefix sums + DP | 0 / 5 |
-| **Total** | | **8 / 66** |
+| **Total** | | **9 / 66** |
 
 **Milestones:** in the [timeline](timeline.md) (weeks 4, 8 and 12).
 
@@ -42,7 +42,7 @@
 
 | # | Problem | Diff | ⭐ | Status | Best time (min) | Solved alone? | Re-solve day 3 | Re-solve day 7 | Key idea (my words) |
 |---|---|---|---|---|---|---|---|---|---|
-| [49](https://leetcode.com/problems/group-anagrams/) | Group Anagrams | 🟡 | ⭐ | ⬜ | | | ☐ | ☐ | |
+| [49](https://leetcode.com/problems/group-anagrams/) | Group Anagrams | 🟡 | ⭐ | 🔁 | | Hint | ☐ 2026-12-14 | ☐ 2026-12-18 | Use sorted string as dict key → list of its anagrams as value; one pass instead of O(n²) pairwise compare. Dict keys must be hashable (str/tuple, not list/Counter) |
 | [347](https://leetcode.com/problems/top-k-frequent-elements/) | Top K Frequent Elements | 🟡 | ⭐ | ⬜ | | | ☐ | ☐ | |
 | [238](https://leetcode.com/problems/product-of-array-except-self/) | Product of Array Except Self | 🟡 |  | ⬜ | | | ☐ | ☐ | |
 | [128](https://leetcode.com/problems/longest-consecutive-sequence/) | Longest Consecutive Sequence | 🟡 | ⭐ | ⬜ | | | ☐ | ☐ | |
@@ -181,3 +181,4 @@ One row per attempt, re-solves included. This is where you'll see your speed imp
 | 2026-12-06 | 1189 | | Y | Solved alone: count the letters of "balloon" and of the text in two dicts, then loop subtracting one balloon's worth of letters per pass until a letter runs short. Review: the `return` after `while True` is unreachable; per-letter `//` and `min` would avoid the loop. |
 | 2026-12-07 | 205 | | Hint | First try compared sorted character counts, which ignores position (`"bbbaaaba"` / `"aaabbbba"` passed wrongly). After a hint: two dicts, s → t and t → s, checked at each index. Review: `return false` should be `False` (never reached on LeetCode since lengths are equal); `zip(s, t)` reads cleaner than indexing. |
 | 2026-12-11 | 929 | | Y | Solved alone: split each email on `@`, keep the local part before the first `+`, drop the dots, rebuild `local@domain` and add it to a set; the answer is the set's size. |
+| 2026-12-11 | 49 | | Hint | First try compared every pair of `Counter`s (O(n² · k)): correct but TLE at 113/130. After hints: one pass, sorted string as dict key → list of anagrams, return the dict's values. O(n · k log k). Review: `list(d.values())` instead of looping over `.items()` with an unused key; `defaultdict(list)` drops the `not in` check. |
