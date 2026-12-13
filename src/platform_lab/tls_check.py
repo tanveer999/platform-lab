@@ -8,8 +8,10 @@ change them if you have a reason (and write that reason down in the brief's note
 
 from __future__ import annotations
 
+import socket
+import ssl
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import UTC, datetime
 
 
 @dataclass
@@ -28,7 +30,12 @@ def fetch_not_after(host: str, port: int = 443, timeout: float = 5.0) -> datetim
     Hints: the `ssl` and `socket` modules; ssl.create_default_context();
     getpeercert(); ssl.cert_time_to_seconds().
     """
-    raise NotImplementedError
+    context = ssl.create_default_context()
+    with socket.create_connection((host, port), timeout=timeout) as sock:
+        with context.wrap_socket(sock, server_hostname=host) as tls_sock:
+            cert = tls_sock.getpeercert()
+    seconds = ssl.cert_time_to_seconds(cert["notAfter"])
+    return datetime.fromtimestamp(seconds, tz=UTC)
 
 
 def classify(days_left: int, warn_days: int = 30, crit_days: int = 7) -> str:
