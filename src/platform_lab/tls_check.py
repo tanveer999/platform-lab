@@ -24,7 +24,7 @@ class CertResult:
     error: str | None = None
 
 
-def fetch_not_after(host: str, port: int = 443, timeout: float = 5.0) -> datetime:
+def fetch_not_after(host: str, port: int = 443, timeout: float = 10.0) -> datetime:
     """Connect to host:port over TLS and return the certificate's expiry (UTC).
 
     Hints: the `ssl` and `socket` modules; ssl.create_default_context();
