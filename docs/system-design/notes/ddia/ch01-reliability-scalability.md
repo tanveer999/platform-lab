@@ -6,7 +6,7 @@
 ## Terms I can now define
 - **Reliability**: The system should work with expected performance even when there are faults (software, hardware or human).
 
-- **Scalabiltiy**: As the system grows (in data volume, traffic volume, complexity), there should be resonable ways to dealing with that growth
+- **Scalability**: As the system grows (in data volume, traffic volume, complexity), there should be reasonable ways of dealing with that growth
 
 - **Maintainability**: Over time, many different people will work on the system (engineering and operations, both maintaining current behavior and adapting the system to new use cases), and they should all be able to work on it productively.  
 
