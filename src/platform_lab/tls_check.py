@@ -51,7 +51,25 @@ def classify(days_left: int, warn_days: int = 30, crit_days: int = 7) -> str:
 
 def check_host(host: str, port: int, now: datetime, warn_days: int, crit_days: int) -> CertResult:
     """Run one check and never raise: turn failures into status="ERROR"."""
-    raise NotImplementedError
+    result = CertResult(
+        host=host,
+        port=port,
+        not_after=None,
+        days_left=None,
+        status=None,
+        error=None,
+    )
+    try:
+        result.not_after = fetch_not_after(host, port)
+    except OSError as e:
+        result.status = "ERROR"
+        result.error = f"{type(e).__name__}: {e}"
+        return result
+
+    remaining = result.not_after - now
+    result.days_left = remaining.days
+    result.status = classify(days_left=result.days_left, warn_days=warn_days, crit_days=crit_days)
+    return result
 
 
 def main(argv: list[str] | None = None) -> int:
