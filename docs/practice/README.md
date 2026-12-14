@@ -21,6 +21,9 @@ Claude for hints and review only.
 | 8 | P5 | [Service startup order](p5-startup-order.md) | 8 (graphs) | Kahn's algorithm, cycle detection |
 | 9 | P7 | [`tail -f` with a regex filter](p7-tail-follow.md) | any | generators, `re`, file offsets |
 
+Also here: [Linux and networking troubleshooting drills](linux-networking-drills.md) (D1–D7, ~1.5 h each),
+for the "this host is slow" interview round.
+
 Budget about **3–5 hours each**. Which calendar week each one falls in: [timeline](../timeline.md).
 
 ## Layout and conventions
