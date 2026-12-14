@@ -71,6 +71,12 @@ Notes, worked examples and drills: [notes/estimation.md](notes/estimation.md)
 
 ---
 
+## Prerequisites per design
+
+What to know before each design's draft lives next to the designs: [designs/README.md](designs/README.md#prerequisites-per-design).
+
+---
+
 ## The 45-minute framework (use it in every exercise)
 
 | Min | Step | What "good" looks like |
