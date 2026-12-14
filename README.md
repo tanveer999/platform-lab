@@ -49,3 +49,5 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -e '.[dev]'
 make lint test
 ```
+
+Trying out and debugging code (IPython autoreload, `pdb`, pytest): [docs/debugging-python.md](docs/debugging-python.md).

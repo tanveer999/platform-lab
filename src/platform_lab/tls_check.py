@@ -8,8 +8,10 @@ change them if you have a reason (and write that reason down in the brief's note
 
 from __future__ import annotations
 
+import socket
+import ssl
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import UTC, datetime
 
 
 @dataclass
@@ -22,13 +24,18 @@ class CertResult:
     error: str | None = None
 
 
-def fetch_not_after(host: str, port: int = 443, timeout: float = 5.0) -> datetime:
+def fetch_not_after(host: str, port: int = 443, timeout: float = 10.0) -> datetime:
     """Connect to host:port over TLS and return the certificate's expiry (UTC).
 
     Hints: the `ssl` and `socket` modules; ssl.create_default_context();
     getpeercert(); ssl.cert_time_to_seconds().
     """
-    raise NotImplementedError
+    context = ssl.create_default_context()
+    with socket.create_connection((host, port), timeout=timeout) as sock:
+        with context.wrap_socket(sock, server_hostname=host) as tls_sock:
+            cert = tls_sock.getpeercert()
+    seconds = ssl.cert_time_to_seconds(cert["notAfter"])
+    return datetime.fromtimestamp(seconds, tz=UTC)
 
 
 def classify(days_left: int, warn_days: int = 30, crit_days: int = 7) -> str:
@@ -44,7 +51,25 @@ def classify(days_left: int, warn_days: int = 30, crit_days: int = 7) -> str:
 
 def check_host(host: str, port: int, now: datetime, warn_days: int, crit_days: int) -> CertResult:
     """Run one check and never raise: turn failures into status="ERROR"."""
-    raise NotImplementedError
+    result = CertResult(
+        host=host,
+        port=port,
+        not_after=None,
+        days_left=None,
+        status=None,
+        error=None,
+    )
+    try:
+        result.not_after = fetch_not_after(host, port)
+    except OSError as e:
+        result.status = "ERROR"
+        result.error = f"{type(e).__name__}: {e}"
+        return result
+
+    remaining = result.not_after - now
+    result.days_left = remaining.days
+    result.status = classify(days_left=result.days_left, warn_days=warn_days, crit_days=crit_days)
+    return result
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -9,7 +9,7 @@ Create the file when you start the chapter, then turn its name in the table into
 
 | Ch | Title | Depth | File | Feeds prerequisite | Done |
 |---|---|---|---|---|---|
-| 1 | Reliable, Scalable, and Maintainable Applications | Read | `ch01-reliability-scalability.md` | (framing for all designs) | ☐ |
+| 1 | Reliable, Scalable, and Maintainable Applications | Read | [`ch01-reliability-scalability.md`](ch01-reliability-scalability.md) | (framing for all designs) | ☐ |
 | 2 | Data Models and Query Languages | Skim | `ch02-data-models.md` | SQL vs NoSQL | ☐ |
 | 3 | Storage and Retrieval | Read | `ch03-storage-retrieval.md` | Indexes, caching | ☐ |
 | 4 | Encoding and Evolution | Skim | `ch04-encoding.md` | | ☐ |

@@ -5,13 +5,14 @@
 **Status key:** ⬜ not started · 🟡 attempted · ✅ solved alone, so re-solve once on day 7 · 🔁 needed a hint or the solution, so re-solve on day 3 and day 7
 **Solved alone?** `Y` · `Hint` · `Read solution`
 **Rules:** no AI while solving. Stuck for 25 min → ask Claude for one hint (never code) → after 10 more min, read a solution, close it, and rewrite it from memory.
+**Before coding:** read the constraints and choose your target complexity ([cheat sheet](leetcode-complexity-from-constraints.md)).
 
 ## Progress
 
 | Week | Topic | Done / Total |
 |---|---|---|
 | 1 | Arrays and hashing I | 6 / 6 |
-| 2 | Arrays and hashing II + strings | 0 / 6 |
+| 2 | Arrays and hashing II + strings | 6 / 6 |
 | 3 | Two pointers + sliding window | 0 / 6 |
 | 4 | Stack and queue | 0 / 7 |
 | 5 | Binary search + linked lists | 0 / 7 |
@@ -20,7 +21,7 @@
 | 8 | Graphs | 0 / 7 |
 | 9 | Design + SRE-style parsing | 0 / 9 |
 | 10 | Prefix sums + DP | 0 / 5 |
-| **Total** | | **6 / 66** |
+| **Total** | | **12 / 66** |
 
 **Milestones:** in the [timeline](timeline.md) (weeks 4, 8 and 12).
 
@@ -41,12 +42,12 @@
 
 | # | Problem | Diff | ⭐ | Status | Best time (min) | Solved alone? | Re-solve day 3 | Re-solve day 7 | Key idea (my words) |
 |---|---|---|---|---|---|---|---|---|---|
-| [49](https://leetcode.com/problems/group-anagrams/) | Group Anagrams | 🟡 | ⭐ | ⬜ | | | ☐ | ☐ | |
-| [347](https://leetcode.com/problems/top-k-frequent-elements/) | Top K Frequent Elements | 🟡 | ⭐ | ⬜ | | | ☐ | ☐ | |
-| [238](https://leetcode.com/problems/product-of-array-except-self/) | Product of Array Except Self | 🟡 |  | ⬜ | | | ☐ | ☐ | |
-| [128](https://leetcode.com/problems/longest-consecutive-sequence/) | Longest Consecutive Sequence | 🟡 | ⭐ | ⬜ | | | ☐ | ☐ | |
-| [205](https://leetcode.com/problems/isomorphic-strings/) | Isomorphic Strings | 🟢 |  | ⬜ | | | ☐ | ☐ | |
-| [929](https://leetcode.com/problems/unique-email-addresses/) | Unique Email Addresses | 🟢 |  | ⬜ | | | ☐ | ☐ | |
+| [49](https://leetcode.com/problems/group-anagrams/) | Group Anagrams | 🟡 | ⭐ | 🔁 | | Hint | ☐ 2026-12-14 | ☐ 2026-12-18 | Use sorted string as dict key → list of its anagrams as value; one pass instead of O(n²) pairwise compare. Dict keys must be hashable (str/tuple, not list/Counter) |
+| [347](https://leetcode.com/problems/top-k-frequent-elements/) | Top K Frequent Elements | 🟡 | ⭐ | ✅ | | Y | — | ☐ 2026-12-19 | O(n logn) sort the keys by their count. for O(n) solution use array index as frequency |
+| [238](https://leetcode.com/problems/product-of-array-except-self/) | Product of Array Except Self | 🟡 |  | 🔁 | | Hint | ☐ 2026-12-15 | ☐ 2026-12-19 | O(n) solution is to find prefix and suffix products |
+| [128](https://leetcode.com/problems/longest-consecutive-sequence/) | Longest Consecutive Sequence | 🟡 | ⭐ | 🔁 | | Hint | ☐ 2026-12-16 | ☐ 2026-12-20 | Put nums in a set; the while loop only runs when it's the beginning of a sequence (`i - 1` not in set), for the rest it is skipped. Each number is visited once by the while, so total n → O(n) time, O(n) space |
+| [205](https://leetcode.com/problems/isomorphic-strings/) | Isomorphic Strings | 🟢 |  | 🔁 | | Hint | ☐ 2026-12-10 | ☐ 2026-12-14 | compare mapping in both direction i.e. s <-> t and t<->s |
+| [929](https://leetcode.com/problems/unique-email-addresses/) | Unique Email Addresses | 🟢 |  | ✅ | | Y | — | ☐ 2026-12-18 | |
 
 ### Week 3: Two pointers + sliding window
 
@@ -178,3 +179,10 @@ One row per attempt, re-solves included. This is where you'll see your speed imp
 | 2026-12-05 | 387 | | Y | Solved alone: one pass to count chars in a dict, a second pass over the string with `enumerate` returns the first index whose count is 1; `-1` if none. |
 | 2026-12-06 | 383 | | Y | Solved alone: return early if the note is longer than the magazine, count magazine chars in a 26-slot list (`ord(c) - ord('a')`), then decrement for each note char and return `False` when a count is already 0. |
 | 2026-12-06 | 1189 | | Y | Solved alone: count the letters of "balloon" and of the text in two dicts, then loop subtracting one balloon's worth of letters per pass until a letter runs short. Review: the `return` after `while True` is unreachable; per-letter `//` and `min` would avoid the loop. |
+| 2026-12-07 | 205 | | Hint | First try compared sorted character counts, which ignores position (`"bbbaaaba"` / `"aaabbbba"` passed wrongly). After a hint: two dicts, s → t and t → s, checked at each index. Review: `return false` should be `False` (never reached on LeetCode since lengths are equal); `zip(s, t)` reads cleaner than indexing. |
+| 2026-12-11 | 929 | | Y | Solved alone: split each email on `@`, keep the local part before the first `+`, drop the dots, rebuild `local@domain` and add it to a set; the answer is the set's size. |
+| 2026-12-11 | 49 | | Hint | First try compared every pair of `Counter`s (O(n² · k)): correct but TLE at 113/130. After hints: one pass, sorted string as dict key → list of anagrams, return the dict's values. O(n · k log k). Review: `list(d.values())` instead of looping over `.items()` with an unused key; `defaultdict(list)` drops the `not in` check. |
+| 2026-12-12 | 347 | | Y | Solved alone: `Counter` for frequencies, then k passes over the counts, each picking the max and popping it. O(k · u) time (u = distinct values), O(n²) worst case. Review: `max` shadows the built-in; bucket sort by frequency gets O(n). |
+| 2026-12-12 | 238 | | Hint | First try recomputed the product of all other elements for each index (two nested loops, O(n²)): correct but TLE. After hints: a prefix-product array (everything left of i) and a suffix-product array (everything right of i), filled in one forward and one backward pass; answer is prefix[i] * suffix[i]. O(n) time, O(n) extra space, no division. Next: the O(1) extra-space follow-up (prefix products in `output`, then one running suffix variable). |
+| 2026-12-12 | 238 | | Y | Follow-up: O(1) extra space. Forward pass writes prefix products into the result array, then a backward pass multiplies each slot by one running `suffix` variable before updating it with `nums[i]`, so it never includes its own element. Review: the leftover `suffix_product` array made it still O(n) space until I removed it; name the array for what it holds at the end (`output`, not `prefix_product`). |
+| 2026-12-13 | 128 | | Hint | First try sorted (O(n log n)); submit failed on `[]` (returned 1, not 0). Next tried a `visited` array indexed by value: breaks on values ≥ n (IndexError) and negatives (`visited[-1]` silently marks the last slot); values go up to ±10^9. After hints: a set for O(1) lookups, walk up from each number (O(n²) on `[1..n]`), then only start walking when `i - 1` isn't in the set. Review: `best_length` was only updated inside the while, so `[5]` returned 0; loop over the set, not `nums`, to skip duplicates. Complexity: k (number of sequences) isn't constant, so count per number, not per sequence. |

@@ -63,3 +63,9 @@ unit tested; tools report per-item failures as `ERROR` instead of crashing; resu
 
 Changes go through a feature branch + PR/MR (practising the Git workflow is part of the lab), and the
 owner applies or argues against every review comment.
+
+- **One branch per week**, cut from an up-to-date `main` at the start of the week and named
+  `week-<N>` (N = the week number in `docs/timeline.md`). All of that week's work goes on it: exercise
+  code, LeetCode log, system-design notes, learning log.
+- Keep commits small and about one thing each, so the week's PR stays easy to review.
+- Open the PR by the end of the week, merge it, then start the next week's branch from the new `main`.
