@@ -36,6 +36,38 @@ click links (GET), so the real choice is **301 vs 302**.
   browser cache, so the server never sees them.
 - **302:** 5 requests reach the server.
 
+## Real example: bit.ly
+
+`curl -sSIL https://bit.ly/4` (`-I` headers only, `-L` follow redirects, `-sS` quiet but show errors).
+Output trimmed to the headers that matter:
+
+```
+HTTP/2 301                                   ← hop 1: bit.ly, the shortener
+cache-control: private, max-age=90
+location: http://virtual4now.com/
+set-cookie: _bit=...; Domain=bit.ly; Expires=...
+via: 1.1 google
+
+HTTP/1.1 301 Moved Permanently               ← hop 2: the target site, http → https
+Location: https://virtual4now.com/
+
+HTTP/2 200                                   ← hop 3: the actual page
+```
+
+What it shows:
+- **bit.ly uses 301, but with `Cache-Control: private, max-age=90`.** That's the middle path: the
+  browser may reuse the redirect for only 90 s, so analytics and takedown stay accurate after that.
+  `private` means only the user's browser may cache it, not shared caches like CDNs or proxies.
+- **Each hop is a separate request** the client makes. bit.ly only answers hop 1; hops 2 and 3 never
+  touch it.
+- **Hop 2 isn't bit.ly's redirect.** The link's target was `http://`, and that site redirects to
+  `https://` itself. A chain like this adds a round trip (and possibly a DNS lookup) per hop.
+  The HTTP/1.1 → HTTP/2 change is a side effect, not the redirect's purpose: HTTP/2 is negotiated
+  during the TLS handshake (ALPN), so plain `http://` falls back to HTTP/1.1.
+- **`set-cookie`** lets bit.ly recognise a returning browser for its click analytics.
+- **`via: 1.1 google`** means the response passed through a proxy or load balancer in front of bit.ly's
+  `nginx` servers.
+
 ## Decision for the URL shortener
 
 I'd pick **302** so every click reaches the server (accurate analytics) and I can update or disable a
