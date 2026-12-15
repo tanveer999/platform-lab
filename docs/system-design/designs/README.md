@@ -18,17 +18,37 @@ A design's list is filled in before that design comes up in the [timeline](../..
 
 ### Design 1: URL shortener
 
+**Background: what you're designing.** A service that maps a short key to a long URL. Write path: give it a
+long URL, get back `sho.rt/aZ3k9`. Read path: open the short link and get an HTTP 3xx redirect with a
+`Location` header; the client makes the second request, so the shortener never proxies the content.
+
+- **Why people use one:** short links fit SMS, print and QR codes; every click passes through the service, so
+  it can count clicks (analytics); the target can be edited or disabled after the link is shared; custom
+  domains give branding and hide messy tracking query strings.
+- **Where it's used:** marketing email/SMS/social, print and QR codes, internal "go links" (`go/wiki`),
+  link-in-bio pages, notifications that need compact links.
+- **When it fits:** you want control or measurement over a link after handing it out. It's a poor fit when the
+  link must work with no dependency on your service: if the shortener goes away, every link it issued breaks.
+- **Why it's a classic question:** it is read-heavy (10:1), latency-sensitive (p99 < 50 ms) and permanent
+  (links never expire, so storage only grows). Those pull against each other.
+- **Pin down first:** functional (create, redirect, custom alias, expiry, stats, delete), non-functional
+  (availability, latency, durability, scale) and what's out of scope (accounts, full analytics dashboard).
+- **Risks to keep in mind:** abuse (phishing/malware hidden behind short links, so takedown matters), hot keys
+  (one viral link), and dependency risk.
+- **Questions for the design itself:** how long must the key be? Can two long URLs share a key, or one long URL
+  have several? Can links be guessed or enumerated? How do two servers avoid issuing the same key?
+
 | Concept | Why this design needs it | You're ready when you can answer | Where |
 |---|---|---|---|
 | Estimation | 100M writes/month, 10:1 read:write: everything else is sized from this | Average and peak QPS for reads and writes? Storage after 5 years if links never expire? | ✅ [notes/estimation.md](../notes/estimation.md) |
-| HTTP redirects (**new**) | The redirect *is* the product, and the status code changes caching and analytics | What's the difference between 301 and 302 for browsers and caches? Which would you pick, and what do you lose? | HTTP item in Networking; MDN "Redirections in HTTP" |
-| DNS + TTLs | Every short link starts with a DNS lookup of the short domain | What happens between typing the short URL and the first byte of the redirect? | Networking: DNS |
-| ID / short-key generation (**new**) | The core deep dive: keys must be unique, short and not trivially guessable | How many keys do 7 characters of base62 give? Counter vs hash vs pre-generated keys: what does each cost? What is a collision, and how would you detect one? | Base62 encoding; "unique ID generator" in the classic problems in the [track README](../README.md#monthly-exercises) |
-| SQL vs NoSQL (key-value) | The access pattern is almost only "get the long URL by key" | Why does a key-value lookup fit here? What would make you pick Postgres instead? | Data: SQL vs NoSQL · _DDIA ch 2_ |
-| Indexes | Lookup by short key must be fast, and so must "does this long URL already exist?" | Which columns need an index, and what does each index cost on writes? | Data: Indexes · _DDIA ch 3_ |
-| Caching | 10:1 reads and p99 < 50 ms means most redirects should never reach the database | Cache-aside vs write-through for this case? What TTL, and what happens on a cache miss storm for a viral link? | Data: Caching |
-| CDN / edge | A redirect can be served close to the user | Can a CDN cache a redirect? What stops working (analytics, deleting a link) if it does? | Networking: CDN basics |
-| Load balancing | Stateless redirect servers behind a balancer | L4 or L7 here, and why? What does the health check test? | Networking: L4 vs L7 |
+| HTTP redirects (**new**) | The redirect *is* the product, and the status code changes caching and analytics | What's the difference between 301 and 302 for browsers and caches? Which would you pick, and what do you lose? | [notes/http-redirects.md](../notes/http-redirects.md); MDN "Redirections in HTTP" |
+| DNS + TTLs | Every short link starts with a DNS lookup of the short domain | What happens between typing the short URL and the first byte of the redirect? | [notes/dns.md](../notes/dns.md) |
+| ID / short-key generation (**new**) | The core deep dive: keys must be unique, short and not trivially guessable | How many keys do 7 characters of base62 give? Counter vs hash vs pre-generated keys: what does each cost? What is a collision, and how would you detect one? | [notes/key-generation.md](../notes/key-generation.md); base62 encoding; "unique ID generator" in the classic problems in the [track README](../README.md#monthly-exercises) |
+| SQL vs NoSQL (key-value) | The access pattern is almost only "get the long URL by key" | Why does a key-value lookup fit here? What would make you pick Postgres instead? | [notes/sql-vs-nosql.md](../notes/sql-vs-nosql.md) · _DDIA ch 2_ |
+| Indexes | Lookup by short key must be fast, and so must "does this long URL already exist?" | Which columns need an index, and what does each index cost on writes? | [notes/indexes.md](../notes/indexes.md) · _DDIA ch 3_ |
+| Caching | 10:1 reads and p99 < 50 ms means most redirects should never reach the database | Cache-aside vs write-through for this case? What TTL, and what happens on a cache miss storm for a viral link? | [notes/caching.md](../notes/caching.md) |
+| CDN / edge | A redirect can be served close to the user | Can a CDN cache a redirect? What stops working (analytics, deleting a link) if it does? | [notes/cdn.md](../notes/cdn.md) |
+| Load balancing | Stateless redirect servers behind a balancer | L4 or L7 here, and why? What does the health check test? | [notes/load-balancing.md](../notes/load-balancing.md) |
 
 **Not needed yet:** replication and sharding depth (_DDIA ch 5–6_), consistent hashing. Mention them in the
 "what breaks at 10×" wrap-up only; they're studied properly later (see timeline).

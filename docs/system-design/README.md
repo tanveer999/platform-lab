@@ -35,16 +35,16 @@ Tick an item only when you can explain it to someone else without notes.
 Write up what you study as one file per topic in [`notes/`](notes/README.md).
 
 ### Networking
-- [ ] 🟡 DNS resolution step by step: recursive vs authoritative, TTLs, why DNS failover is slow
+- [ ] 🟡 DNS resolution step by step: recursive vs authoritative, TTLs, why DNS failover is slow · [note](notes/dns.md)
 - [ ] 🟡 TCP vs UDP, the 3-way handshake, what a TLS handshake adds and why connection reuse matters
 - [ ] 🟡 HTTP/1.1 vs HTTP/2 vs gRPC, keep-alive, idempotent methods
-- [ ] 🟡 L4 vs L7 load balancing (NLB vs ALB; HAProxy in TCP vs HTTP mode), health checks, connection draining
-- [ ] 🟡 CDN basics: caching at the edge, cache keys, TTLs
+- [ ] 🟡 L4 vs L7 load balancing (NLB vs ALB; HAProxy in TCP vs HTTP mode), health checks, connection draining · [note](notes/load-balancing.md)
+- [ ] 🟡 CDN basics: caching at the edge, cache keys, TTLs · [note](notes/cdn.md)
 
 ### Data (mostly through DDIA)
-- [ ] 🟡 SQL vs NoSQL: when each fits (Postgres vs MongoDB vs DynamoDB vs Redis) · _DDIA ch 2_
-- [ ] 🟡 Indexes: why they make reads fast and writes slower · _DDIA ch 3_
-- [ ] 🟡 Caching: cache-aside, write-through, TTL vs invalidation, thundering herd · _with DDIA ch 3_
+- [ ] 🟡 SQL vs NoSQL: when each fits (Postgres vs MongoDB vs DynamoDB vs Redis) · _DDIA ch 2_ · [note](notes/sql-vs-nosql.md)
+- [ ] 🟡 Indexes: why they make reads fast and writes slower · _DDIA ch 3_ · [note](notes/indexes.md)
+- [ ] 🟡 Caching: cache-aside, write-through, TTL vs invalidation, thundering herd · _with DDIA ch 3_ · [note](notes/caching.md)
 - [ ] 🟡 Replication: leader/follower, sync vs async, replication lag (what your RDS replicas and Mongo replica set actually do) · _DDIA ch 5_
 - [ ] 🟡 Partitioning / sharding: by key, by hash, hot partitions · _DDIA ch 6_
 - [ ] 🟡 Transactions and isolation levels, at the "what can go wrong" level · _DDIA ch 7_

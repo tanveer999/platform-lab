@@ -16,12 +16,18 @@ with worked examples and drills. Designs go in [`../designs/`](../designs/); DDI
 ### Networking
 | Note | Covers |
 |---|---|
-| _none yet_ | |
+| [http-redirects.md](http-redirects.md) | 3xx codes, `Location`, 301 vs 302, caching, CDN effect, URL shortener decision |
+| [dns.md](dns.md) | DNS resolution, TTLs, failover (stub) |
+| [cdn.md](cdn.md) | Edge caching, cache keys, TTLs, caching redirects (stub) |
+| [load-balancing.md](load-balancing.md) | L4 vs L7, health checks, connection draining (stub) |
 
 ### Data
 | Note | Covers |
 |---|---|
-| _none yet_ | |
+| [sql-vs-nosql.md](sql-vs-nosql.md) | When SQL, key-value or document stores fit (stub) |
+| [indexes.md](indexes.md) | Why indexes speed reads and slow writes (stub) |
+| [caching.md](caching.md) | Cache-aside, write-through, TTL, thundering herd (stub) |
+| [key-generation.md](key-generation.md) | Base62, counter vs hash vs pre-generated keys, collisions (stub) |
 
 ### Distributed-systems basics
 | Note | Covers |
