@@ -51,6 +51,12 @@ Ruff: line length 100, target py311, rules `E,F,I,B,UP,S` (`S101` allowed in `te
   `docs/system-design/` — the other learning tracks. System-design concept notes live in
   `docs/system-design/notes/` (one file per topic, indexed in its `README.md`; DDIA one file per
   chapter in `notes/ddia/`); designs in `designs/`.
+- **Every system-design prerequisite gets its own note** in `notes/` (kebab-case, one topic per file,
+  skeleton: what it is → why the design needs it → how it works → worked example → common mistakes →
+  drills). Link it from all three places so it's one click for revision: the checklist item in
+  `docs/system-design/README.md`, the "Where" column of the design's table in
+  `designs/README.md`, and the index in `notes/README.md`. Create new notes as skeleton stubs (headings,
+  `TODO`, the readiness questions); the owner writes the content in their own words.
 - When logging a LeetCode problem in `docs/leetcode-log.md`: ✅ (solved alone) gets one re-solve on
   day 7 (day-3 cell `—`); 🔁 (hint or solution) gets re-solves on day 3 and day 7. The "Key idea"
   column is the owner's own words; never write it for them.
