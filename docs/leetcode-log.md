@@ -13,7 +13,7 @@
 |---|---|---|
 | 1 | Arrays and hashing I | 6 / 6 |
 | 2 | Arrays and hashing II + strings | 6 / 6 |
-| 3 | Two pointers + sliding window | 0 / 6 |
+| 3 | Two pointers + sliding window | 1 / 6 |
 | 4 | Stack and queue | 0 / 7 |
 | 5 | Binary search + linked lists | 0 / 7 |
 | 6 | Trees | 0 / 6 |
@@ -21,7 +21,7 @@
 | 8 | Graphs | 0 / 7 |
 | 9 | Design + SRE-style parsing | 0 / 9 |
 | 10 | Prefix sums + DP | 0 / 5 |
-| **Total** | | **12 / 66** |
+| **Total** | | **13 / 66** |
 
 **Milestones:** in the [timeline](timeline.md) (weeks 4, 8 and 12).
 
@@ -53,7 +53,7 @@
 
 | # | Problem | Diff | ⭐ | Status | Best time (min) | Solved alone? | Re-solve day 3 | Re-solve day 7 | Key idea (my words) |
 |---|---|---|---|---|---|---|---|---|---|
-| [125](https://leetcode.com/problems/valid-palindrome/) | Valid Palindrome | 🟢 | ⭐ | ⬜ | | | ☐ | ☐ | |
+| [125](https://leetcode.com/problems/valid-palindrome/) | Valid Palindrome | 🟢 | ⭐ | ✅ | | Y | — | ☐ 2026-12-22 | Use two pointers and compare only if char is isalnum |
 | [167](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/) | Two Sum II | 🟡 |  | ⬜ | | | ☐ | ☐ | |
 | [15](https://leetcode.com/problems/3sum/) | 3Sum | 🟡 | ⭐ | ⬜ | | | ☐ | ☐ | |
 | [11](https://leetcode.com/problems/container-with-most-water/) | Container With Most Water | 🟡 |  | ⬜ | | | ☐ | ☐ | |
@@ -186,3 +186,4 @@ One row per attempt, re-solves included. This is where you'll see your speed imp
 | 2026-12-12 | 238 | | Hint | First try recomputed the product of all other elements for each index (two nested loops, O(n²)): correct but TLE. After hints: a prefix-product array (everything left of i) and a suffix-product array (everything right of i), filled in one forward and one backward pass; answer is prefix[i] * suffix[i]. O(n) time, O(n) extra space, no division. Next: the O(1) extra-space follow-up (prefix products in `output`, then one running suffix variable). |
 | 2026-12-12 | 238 | | Y | Follow-up: O(1) extra space. Forward pass writes prefix products into the result array, then a backward pass multiplies each slot by one running `suffix` variable before updating it with `nums[i]`, so it never includes its own element. Review: the leftover `suffix_product` array made it still O(n) space until I removed it; name the array for what it holds at the end (`output`, not `prefix_product`). |
 | 2026-12-13 | 128 | | Hint | First try sorted (O(n log n)); submit failed on `[]` (returned 1, not 0). Next tried a `visited` array indexed by value: breaks on values ≥ n (IndexError) and negatives (`visited[-1]` silently marks the last slot); values go up to ±10^9. After hints: a set for O(1) lookups, walk up from each number (O(n²) on `[1..n]`), then only start walking when `i - 1` isn't in the set. Review: `best_length` was only updated inside the while, so `[5]` returned 0; loop over the set, not `nums`, to skip duplicates. Complexity: k (number of sequences) isn't constant, so count per number, not per sequence. |
+| 2026-12-15 | 125 | | Y | Solved alone: two pointers from both ends; skip a pointer when its char isn't alphanumeric (`isalnum`), otherwise compare lowercased chars and return `False` on a mismatch. O(n) time, O(1) space. |
